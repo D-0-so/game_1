@@ -1,0 +1,300 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f0ff 0%, #ffe6f0 100%);
+    font-family: 'Poppins', 'Comic Neue', cursive;
+    cursor: pointer;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Custom Cursor Glow */
+.cursor-glow {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,105,180,0.4) 0%, rgba(255,105,180,0) 70%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 60px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.bounce-text {
+    font-size: 2.5em;
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e, #ffb6c1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.subtitle {
+    color: #ff6b6b;
+    font-weight: 600;
+}
+
+.pet-status {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 15px;
+    font-size: 0.9em;
+    background: rgba(255,255,255,0.7);
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-flex;
+}
+
+/* Mood Selector */
+.mood-selector {
+    background: white;
+    border-radius: 30px;
+    padding: 25px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.mood-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.mood-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f0f0f0;
+}
+
+.mood-btn:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.mood-btn[data-mood="happy"]:hover { background: #ffd93d; }
+.mood-btn[data-mood="sad"]:hover { background: #6c5ce7; color: white; }
+.mood-btn[data-mood="sleepy"]:hover { background: #a8e6cf; }
+.mood-btn[data-mood="love"]:hover { background: #ff6b6b; color: white; }
+
+.mood-response {
+    animation: fadeInUp 0.5s ease;
+    font-size: 1.1em;
+    color: #ff6b6b;
+}
+
+/* Game Cards */
+.game-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.game-card {
+    background: white;
+    border-radius: 30px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.game-card h3 {
+    color: #ff6b6b;
+    margin-bottom: 15px;
+}
+
+/* Naughty Button */
+.naughty-btn {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    background: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.naughty-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Virtual Pet */
+.pet-container {
+    text-align: center;
+    padding: 20px;
+}
+
+.virtual-pet {
+    font-size: 100px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    animation: idleBreath 3s ease-in-out infinite;
+}
+
+@keyframes idleBreath {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.virtual-pet:active {
+    transform: scale(0.95);
+}
+
+.game-card button {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 5px;
+    transition: all 0.2s;
+}
+
+.game-card button:hover {
+    transform: scale(1.05);
+    background: #ff4757;
+}
+
+/* Secret Message */
+.secret-message {
+    margin-top: 15px;
+    padding: 15px;
+    background: linear-gradient(135deg, #ffe6f0, #f0e6ff);
+    border-radius: 20px;
+    animation: fadeIn 0.5s;
+}
+
+/* Joke Display */
+.joke-display {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 20px;
+    font-style: italic;
+}
+
+/* Floating Character */
+.floating-character {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 50px;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+    z-index: 100;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+}
+
+.floating-character:hover {
+    transform: scale(1.2);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Confetti Canvas */
+#confettiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.3s ease;
+}
+
+/* Input Styles */
+input {
+    padding: 12px 20px;
+    border: 2px solid #ffe0e7;
+    border-radius: 50px;
+    width: 200px;
+    font-size: 1em;
+    outline: none;
+    transition: all 0.3s;
+}
+
+input:focus {
+    border-color: #ff6b6b;
+    box-shadow: 0 0 10px rgba(255,107,107,0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .game-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .bounce-text {
+        font-size: 1.5em;
+    }
+    
+    .mood-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}

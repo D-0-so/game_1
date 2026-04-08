@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐻💖 ХАЙРЫН SUPER КОД - ЧАМД ЗОРИУЛАВ 💖🐱</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cursor-glow"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="bounce-text">🐻💖 СУПЕР ХАЙРЫН КОД 💖🐱</h1>
+            <p class="subtitle">Чамд зориулсан 10+ тоглоом, онигоо, гэнэтийн бэлэг!</p>
+            <div class="pet-status">
+                <span id="petHunger">🐻 Өлсгөлөн: 50%</span>
+                <span id="petHappiness">😊 Жаргал: 80%</span>
+            </div>
+        </div>
+
+        <div class="mood-selector">
+            <h3>🌈 Өнөөдрийн сэтгэл санаа?</h3>
+            <div class="mood-buttons">
+                <button class="mood-btn" data-mood="happy">😄 Жаргалтай</button>
+                <button class="mood-btn" data-mood="sad">😢 Гунигтай</button>
+                <button class="mood-btn" data-mood="sleepy">😴 Нойртой</button>
+                <button class="mood-btn" data-mood="love">💖 Хайртай</button>
+            </div>
+            <div id="moodResponse" class="mood-response"></div>
+        </div>
+
+        <div class="game-section">
+            <h2>🎮 ТОГЛООМУУД 🎮</h2>
+            
+            <!-- Game 1: Don't Click Button -->
+            <div class="game-card">
+                <h3>🚫 "БИТГИЙ ДАР" ТОГЛООМ</h3>
+                <button id="naughtyBtn" class="naughty-btn">БИТГИЙ ДАР!! 😈</button>
+                <p id="clickCount">Дарсан тоо: 0</p>
+            </div>
+
+            <!-- Game 2: Secret Message Generator -->
+            <div class="game-card">
+                <h3>🤫 НУУЦ МЕССЕЖ ҮҮСГЭГЧ</h3>
+                <input type="text" id="userName" placeholder="Чиний нэр...">
+                <button id="genMsgBtn">✨ Мессеж үүсгэх ✨</button>
+                <div id="secretMessage" class="secret-message"></div>
+                <button id="copyMsgBtn" style="display:none;">📋 Хуулах</button>
+            </div>
+
+            <!-- Game 3: Virtual Pet -->
+            <div class="game-card">
+                <h3>🐻 ВИРТУАЛ ГООЙ ТЭЖЭЭВР</h3>
+                <div class="pet-container">
+                    <div id="virtualPet" class="virtual-pet">
+                        🐻
+                    </div>
+                </div>
+                <button id="feedPet">🍎 Хооллох</button>
+                <button id="playPet">🎾 Тоглох</button>
+                <button id="petPet">🫳 Энхрийлэх</button>
+            </div>
+
+            <!-- Game 4: AI Savage Judge -->
+            <div class="game-card">
+                <h3>🤖 AI ЧАМАЙГ ШҮҮНЭ</h3>
+                <input type="text" id="userText" placeholder="Юу ч бичээрэй...">
+                <button id="judgeBtn">⚖️ ШҮҮХ</button>
+                <div id="judgeVerdict" class="judge-verdict"></div>
+            </div>
+
+            <!-- Joke Generator -->
+            <div class="game-card">
+                <h3>😂 САНАМСАРГҮЙ ХОШИН ШОГ</h3>
+                <button id="jokeBtn">🎭 Шинэ шог</button>
+                <p id="jokeDisplay" class="joke-display">👇 Энд шог гарна 👇</p>
+            </div>
+
+            <!-- Secret Surprise -->
+            <div class="game-card">
+                <h3>🎁 ГЭНЭТИЙН БЭЛЭГ</h3>
+                <button id="surpriseBtn">🎁 НЭЭХ</button>
+                <div id="surpriseBox"></div>
+            </div>
+        </div>
+
+        <!-- Floating Character -->
+        <div id="floatingChar" class="floating-character">
+            🐱
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <audio id="clickSound" preload="auto">
+        <source src="data:audio/wav;base64,U3RlYWx0aCBzb3VuZA==" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
